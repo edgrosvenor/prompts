@@ -4,6 +4,7 @@ namespace Laravel\Prompts;
 
 use Closure;
 use Illuminate\Support\Collection;
+use Illuminate\Support\LazyCollection;
 use InvalidArgumentException;
 
 class SelectPrompt extends Prompt
@@ -21,11 +22,11 @@ class SelectPrompt extends Prompt
     /**
      * Create a new SelectPrompt instance.
      *
-     * @param  array<int|string, string>|Collection<int|string, string>  $options
+     * @param  array<int|string, string>|Collection<int|string, string>|LazyCollection<int|string, string>  $options
      */
     public function __construct(
         public string $label,
-        array|Collection $options,
+        array|Collection|LazyCollection $options,
         public int|string|null $default = null,
         public int $scroll = 5,
         public mixed $validate = null,
@@ -38,7 +39,7 @@ class SelectPrompt extends Prompt
             throw new InvalidArgumentException('Argument [required] must be true or a string.');
         }
 
-        $this->options = $options instanceof Collection ? $options->all() : $options;
+        $this->options = $options instanceof Collection || $options instanceof LazyCollection ? $options->all() : $options;
 
         if ($this->default !== null) {
             if (array_is_list($this->options)) {

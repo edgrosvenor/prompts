@@ -4,6 +4,7 @@ namespace Laravel\Prompts;
 
 use Closure;
 use Illuminate\Support\Collection;
+use Illuminate\Support\LazyCollection;
 use Laravel\Prompts\Elements\ElementContract;
 
 if (! function_exists('\Laravel\Prompts\text')) {
@@ -91,12 +92,12 @@ if (! function_exists('\Laravel\Prompts\select')) {
     /**
      * Prompt the user to select an option.
      *
-     * @param  array<int|string, string>|Collection<int|string, string>  $options
+     * @param  array<int|string, string>|Collection<int|string, string>|LazyCollection<int|string, string>  $options
      * @param  true|string  $required
      */
     function select(
         string $label,
-        array|Collection $options,
+        array|Collection|LazyCollection $options,
         int|string|null $default = null,
         int $scroll = 5,
         mixed $validate = null,
